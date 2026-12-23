@@ -1,0 +1,7 @@
+# OS/editor files
+*~
+*.swp
+*.swo
+
+# Local settings
+lua/local.lua

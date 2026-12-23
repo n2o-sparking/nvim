@@ -1,0 +1,65 @@
+-- -- Completion capabilities
+-- local capabilities = require("blink.cmp").get_lsp_capabilities()
+--
+-- vim.lsp.config("*", {
+--     capabilities = capabilities,
+-- })
+--
+-- -- Lua language server
+-- vim.lsp.config("lua_ls", {
+--     settings = {
+--         Lua = {
+--             runtime = {
+--                 version = "LuaJIT",
+--             },
+--             diagnostics = {
+--                 globals = { "vim" },
+--             },
+--             workspace = {
+--                 library = vim.api.nvim_get_runtime_file("", true),
+--                 checkThirdParty = false,
+--             },
+--             completion = {
+--                 callSnippet = "Replace",
+--             },
+--         },
+--     },
+-- })
+--
+-- -- Enable language servers
+-- vim.lsp.enable({
+--     "clangd",
+--     "lua_ls",
+-- })
+--
+-- -- Keymaps available when an LSP attaches
+-- vim.api.nvim_create_autocmd("LspAttach", {
+--     callback = function(event)
+--         local opts = { buffer = event.buf, silent = true }
+--         local map = vim.keymap.set
+--
+--         map("n", "gd", vim.lsp.buf.definition, opts)
+--         map("n", "gD", vim.lsp.buf.declaration, opts)
+--         map("n", "gr", vim.lsp.buf.references, opts)
+--         map("n", "gi", vim.lsp.buf.implementation, opts)
+--         map("n", "<leader>lt", vim.lsp.buf.type_definition, opts)
+--
+--         map("n", "K", vim.lsp.buf.hover, opts)
+--         map("n", "<leader>rn", vim.lsp.buf.rename, opts)
+--         map("n", "<leader>ca", vim.lsp.buf.code_action, opts)
+--         map("n", "<leader>lf", vim.lsp.buf.format, opts)
+--
+--         map("n", "<leader>d", vim.diagnostic.open_float, opts)
+--         map("n", "[d", function() vim.diagnostic.jump({ count = -1 }) end, opts)
+--         map("n", "]d", function() vim.diagnostic.jump({ count = 1 }) end, opts)
+--     end,
+-- })
+--
+-- -- Diagnostics
+-- vim.diagnostic.config({
+--     virtual_text = true,
+--     signs = true,
+--     underline = true,
+--     update_in_insert = false,
+--     severity_sort = true,
+-- })
