@@ -13,10 +13,16 @@ end
 
 -- Load the plugins in ~/.config/nvim/plugins/
 for _, name in ipairs({
+    'colorscheme',
+    'oil',
     'mini',
+    'plenary',
+    'todo-comments',
+    'which-key',
     'blink',
     'fzf',
     'gitsigns',
+    'nvim-autopairs',
     'treesitter',
     'roslyn',
     'neogen',

@@ -17,6 +17,15 @@ vim.api.nvim_create_autocmd("FileType", {
                 return ""
             end
             return "///"
-        end, { buffer = event.buf, expr = true, desc = "expand C# XML doc "})
+        end, { buffer = event.buf, expr = true, desc = 'Expand C# XML doc'})
     end,
+})
+
+-- Enable spell checking when editing English/Russian text files
+vim.api.nvim_create_autocmd('FileType', {
+    pattern = { 'markdown', 'text' },
+    callback = function ()
+        vim.opt_local.spell = true
+        vim.opt_local.spelllang = { 'en_us', 'ru' }
+    end
 })

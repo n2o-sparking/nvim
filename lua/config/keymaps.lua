@@ -2,14 +2,32 @@ local map = vim.keymap.set
 
 local opts = { noremap = true, silent = true }
 
--- Disable Space's default behavior
 map("n", "<Space>", "<Nop>", opts)
 
+-- Disable Space's default behavior
+map({ 'n', 'v' }, '<Space>', '<Nop>', { silent = true } )
+
+-- Fast save and quit
+map('n', '<leader>w', '<cmd>write<CR>', { desc = 'Save file' })
+map('n', '<leader>q', '<cmd>quit<CR>', { desc = 'Quit window' })
+map('n', '<leader>Q', '<cmd>quitall!<CR>', { desc = 'Quit all (force)' })
+
+-- Clear search highlight
+map('n', '<Esc>', '<cmd>nohlsearch<CR>', { desc = 'Clear search highlight' })
+
+
+-- Plugins
+map('n', '<leader>pu', function()
+    vim.pack.update()
+end, { desc = 'Update plugins' })
+map('n', '<leader>pr', '<cmd>source $MYVIMRC<CR>', { desc = 'Reload config' })
+
+
 -- Files
-map("n", "<leader>w", "<cmd>write<CR>", { desc = "Save" })
-map("n", "<leader>q", "<cmd>quit<CR>", { desc = "Quit" })
+map("n", "<leader>fs", "<cmd>write<CR>", { desc = "Save" })
+map("n", "<leader>qq", "<cmd>quit<CR>", { desc = "Quit" })
 map("n", "<leader>x", "<cmd>x<CR>", { desc = "Save and quit" })
-map("n", "<leader>e", "<cmd>Explore<CR>", { desc = "File explorer" })
+-- map("n", "<leader>e", "<cmd>Explore<CR>", { desc = "File explorer" })
 
 -- Terminal
 -- map("n", "<leader>k", "<cmd>terminal<CR>", { desc = "Terminal" })

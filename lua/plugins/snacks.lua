@@ -3,6 +3,7 @@ vim.pack.add({
 })
 
 require("snacks").setup({
+    -- A better dashboard
     dashboard = {
         enabled = true,
         sections = {
@@ -11,4 +12,13 @@ require("snacks").setup({
             { section = "recent_files", limit = 5, padding = 1 },
         },
     },
+
+    explorer = {
+        enabled = true,
+        replace_netrw = false
+    }
 })
+
+vim.keymap.set('n', '<leader>e', function()
+    Snacks.explorer()
+end, { desc = 'Toggle Snacks explorer'})

@@ -3,7 +3,14 @@ vim.pack.add({
 })
 
 require("nvim-treesitter").install({
-    "lua", "c", "cpp", "python", "c_sharp", "markdown", "bash", "json",
+    "lua",
+    "c",
+    "cpp",
+    "python",
+    "c_sharp",
+    "markdown",
+    "bash",
+    "json"
 })
 
 vim.api.nvim_create_autocmd("FileType", {
