@@ -18,6 +18,7 @@ for _, name in ipairs({
     'mini',
     'plenary',
     'todo-comments',
+    'friendly-snippets',
     'which-key',
     'blink',
     'fzf',

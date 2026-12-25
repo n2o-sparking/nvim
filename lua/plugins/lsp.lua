@@ -8,7 +8,8 @@ vim.lsp.enable({
     'lua_ls',
     'roslyn',
     'pyright',
-    'ruff'
+    'ruff',
+    'rust_analyzer'
 })
 
 -- Configure your LSP servers here
