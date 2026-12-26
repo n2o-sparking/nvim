@@ -33,20 +33,20 @@ map("n", "<leader>x", "<cmd>x<CR>", { desc = "Save and quit" })
 -- map("n", "<leader>k", "<cmd>terminal<CR>", { desc = "Terminal" })
 
 -- Tabs
-map("n", "<leader>t", "<cmd>tabnew<CR>", { desc = "New tab" })
-map("n", "<leader>c", "<cmd>tabclose<CR>", { desc = "Close tab" })
-map("n", "<leader>h", "<cmd>tabprevious<CR>", { desc = "Previous tab" })
-map("n", "<leader>l", "<cmd>tabnext<CR>", { desc = "Next tab" })
-
-for i = 1, 9 do
-    map("n", "<leader>" .. i, i .. "gt", {
-        desc = "Go to tab " .. i,
-    })
-end
-
-map("n", "<leader>0", "<cmd>tablast<CR>", {
-    desc = "Last tab",
-})
+-- map("n", "<leader>t", "<cmd>tabnew<CR>", { desc = "New tab" })
+-- map("n", "<leader>c", "<cmd>tabclose<CR>", { desc = "Close tab" })
+-- map("n", "<leader>h", "<cmd>tabprevious<CR>", { desc = "Previous tab" })
+-- map("n", "<leader>l", "<cmd>tabnext<CR>", { desc = "Next tab" })
+--
+-- for i = 1, 9 do
+--     map("n", "<leader>" .. i, i .. "gt", {
+--         desc = "Go to tab " .. i,
+--     })
+-- end
+--
+-- map("n", "<leader>0", "<cmd>tablast<CR>", {
+--     desc = "Last tab",
+-- })
 
 -- Plugins
 map("n", "<leader>u", function()
