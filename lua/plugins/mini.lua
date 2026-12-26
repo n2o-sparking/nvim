@@ -3,16 +3,42 @@ vim.pack.add({
 })
 
 -- A better statusline
-require("mini.statusline").setup({})
+local statusline = require('mini.statusline')
+statusline.setup({
+    use_icons = true,
+    set_vim_settings = true,
+    content = {
+        active = function ()
+            local mode, mode_hl = statusline.section_mode({ trunc_width = 120 })
+            local git = statusline.section_git({ trunc_width = 40 })
+            local diagnostics = statusline.section_diagnostics({ trunc_width = 75 })
+            local filename = statusline.section_filename({ trunc_width = 140 })
+            local fileinfo = statusline.section_fileinfo({ trunc_width = 120 })
+            local location = statusline.section_location({ trunc_width = 120 })
 
--- Bracket autocompletion
--- require('mini.pairs').setup()
+            return statusline.combine_groups({
+                { hl = mode_hl, strings = { mode } },
+                { hl = "MiniStatuslineDevInfo", strings = { git, diagnostics } },
+                -- Truncate point
+                '%<',
+                { hl = "MiniStatuslineFilename", strings = { filename } },
+                '%=',
+                -- Right align everything below
+                { hl = "MiniStatuslineFileinfo", strings = { fileinfo } },
+                { hl = mode_hl, strings = { location } }
+            })
+        end
+    }
+})
 
 -- Better text object manipulation (a/i)
-require('mini.ai').setup()
+local ai = require('mini.ai')
+ai.setup()
 
 -- Change delimiters fast
-require('mini.surround').setup()
+local surround = require('mini.surround')
+surround.setup()
 
 -- Icons (nvim-devicons replacement)
-require('mini.icons').setup()
+local icons = require('mini.icons')
+icons.setup()
